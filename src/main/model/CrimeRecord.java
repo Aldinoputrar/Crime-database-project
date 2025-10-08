@@ -23,24 +23,28 @@ public class CrimeRecord {
         // stub
     }
 
-    public void getType() {
-        // stub
+    public String getType() {
+        return "";
     }
 
-    public void getLocation() {
-        // stub
+    public String getLocation() {
+        return "";
     }
 
-    public void getDate() {
-        // stub
+    public LocalDate getDate() {
+        return null;
     }
 
-    public void getDescription() {
-        // stub
+    public String getDescription() {
+        return "";
     }
 
     public boolean isSolved() {
         return false;
+    }
+
+    public int getId() {
+        return 0;
     }
 
     // MODIFIES: this
