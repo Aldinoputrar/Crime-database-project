@@ -40,7 +40,7 @@ public class CrimeDatabase {
 
     // EFFECTS: returns a crime record with the given id that exists in database;
     //          returns the record if founded, otherwise return null
-    public CrimeRecord findById() {
+    public CrimeRecord findById(int id) {
         return null;
     }
 }
