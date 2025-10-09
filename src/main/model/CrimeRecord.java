@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
+// Represents a crime record with an id, type, location, date, description, and solved status
 public class CrimeRecord {
     private static int nextCrimeId = 1;
     private int id;
@@ -9,7 +10,7 @@ public class CrimeRecord {
     private String location;         // the location of the crime
     private LocalDate date;          // date of the crime
     private String description;      // details about the crime
-    private Boolean solved;          // Crime has solved or not solved
+    private Boolean isSolved;        // Crime has solved or not solved
 
 
     /*
@@ -20,60 +21,81 @@ public class CrimeRecord {
      *           Crime is initially marked as unsolved.
      */
     public CrimeRecord(String type, String location, LocalDate date) {
-        // stub
+        id = nextCrimeId++;
+        this.type = type;
+        this.location = location;
+        this.date = date;
+        this.description = "";
+        this.isSolved = false;
     }
 
+    // EFFECTS: returns the type of the crime
     public String getType() {
-        return "";
+        return type;
     }
 
+    // EFFECTS: returns the location of the crime
     public String getLocation() {
-        return "";
+        return location;
     }
 
+    // EFFECTS: returns the date of the crime
     public LocalDate getDate() {
-        return null;
+        return date;
     }
 
+    // EFFECTS: returns the description of the crime
     public String getDescription() {
-        return "";
+        return description;
     }
 
-    public boolean isSolved() {
-        return false;
+    // EFFECTS: returns the status of the crime
+    public boolean getSolvedStatus() {
+        return isSolved;
     }
 
+    // EFFECTS: returns the unique id of the crime
     public int getId() {
-        return 0;
+        return id;
     }
 
     // MODIFIES: this
     // EFFECTS: set the description of the crime to the given description
     public void setDescription(String description) {
-        // stub
+        this.description = description;
     }
 
     // MODIFIES: this
     // EFFECTS: marks the crime record as solved
     public void markAsSolved() {
-        //stub
+        isSolved = true;
     }
 
     // MODIFIES: this
     // EFFECTS: marks the crime record as not solved
     public void markAsUnsolved() {
-        //stub
+        isSolved = false;
     }
 
     // EFFECTS: returns true if the keyword is found in the type or location
     public boolean matchesSearch(String keyword) {
-        return false;
+        String lowKeyword = keyword.toLowerCase();
+        return type.toLowerCase().contains(lowKeyword) 
+            || location.toLowerCase().contains(lowKeyword);
     }
 
 
     // EFFECTS: returns a string representation of crime record
     @Override
     public String toString() {
-        return "";
+        String status;
+        if(isSolved) {
+            status = "Solved";
+        } else {
+            status = "Unsolved";
+        }
+
+        return "[id = " + id + ", type = " + type + ", Location = " + location
+        + ", date = " + date + ", status = " + status + "]";
     }
 }
