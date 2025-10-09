@@ -61,7 +61,7 @@ public class CrimeRecord {
 
     // MODIFIES: this
     // EFFECTS: marks the crime record as not solved
-    public void markAsNotSolved() {
+    public void markAsUnsolved() {
         //stub
     }
 
