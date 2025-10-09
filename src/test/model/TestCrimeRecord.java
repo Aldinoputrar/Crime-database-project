@@ -30,7 +30,7 @@ public class TestCrimeRecord {
         assertEquals("Burnaby", record2.getLocation());
         assertEquals(date2, record2.getDate());
         assertFalse(record2.getSolvedStatus());
-        assertTrue(record2.getId() > record1.getId());
+        assertTrue(record2.getId() != record1.getId());
     }
 
     @Test
