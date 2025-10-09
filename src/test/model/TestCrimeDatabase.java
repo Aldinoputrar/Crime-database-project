@@ -85,8 +85,9 @@ public class TestCrimeDatabase {
 
         listCrimes.getAllCrimes().get(0).markAsUnsolved();
         listCrimes.getAllCrimes().get(1).markAsUnsolved();
+        listCrimes.getAllCrimes().get(2).markAsSolved();
 
-        List<CrimeRecord> unsolvedCrimes = listCrimes.getSolvedCrimes();
+        List<CrimeRecord> unsolvedCrimes = listCrimes.getUnsolvedCrimes();
         assertEquals(2, unsolvedCrimes.size());
         assertTrue(unsolvedCrimes.contains(record1));
         assertTrue(unsolvedCrimes.contains(record2));
