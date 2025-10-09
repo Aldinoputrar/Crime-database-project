@@ -24,7 +24,7 @@ public class CrimeDatabase {
 
     // EFFECTS: returns a list of crimes which the type or location 
     //          contains the given keyword
-    public List<CrimeRecord> searchByKeyword() {
+    public List<CrimeRecord> searchByKeyword(String keyword) {
         return null;
     }
     
