@@ -5,7 +5,7 @@ import java.time.LocalDate;
 // Represents a crime record with an id, type, location, date, description, and solved status
 public class CrimeRecord {
     private static int nextCrimeId = 1;
-    private int id;
+    private int id;                  // Unique id each crime record
     private String type;             // type of crime (e.g. theft, assault)
     private String location;         // the location of the crime
     private LocalDate date;          // date of the crime
@@ -84,7 +84,6 @@ public class CrimeRecord {
             || location.toLowerCase().contains(lowKeyword);
     }
 
-
     // EFFECTS: returns a string representation of crime record
     @Override
     public String toString() {
@@ -95,7 +94,12 @@ public class CrimeRecord {
             status = "Unsolved";
         }
 
-        return "[id = " + id + ", type = " + type + ", Location = " + location 
-            + ", date = " + date + ", description: " + description + ", status = " + status + "]";
+        return "[id = " + id + " | type = " + type + " | Location = " + location 
+            + " | date = " + date + " | status = " + status + "]";
+    }
+
+    // EFFECTS: returns a string representation of description/details of the crime
+    public String getFullDetails() {
+        return toString() + "\nDescription: " + description;
     }
 }

@@ -58,6 +58,9 @@ public class CrimeApp {
             case "v":
                 viewAllCrimes();
                 break;
+            case "d":
+                viewCrimeDescription();
+                break;
             case "s":
                 searchCrimeByKeyword();
                 break;
@@ -78,6 +81,7 @@ public class CrimeApp {
         System.out.println("\nSelect from: ");
         System.out.println("\ta -> add a new crime");
         System.out.println("\tv -> view all crimes");
+        System.out.println("\td -> view crime description");
         System.out.println("\ts -> search crime by keyword");
         System.out.println("\tm -> mark crime status as solved/unsolved");
         System.out.println("\tu -> display unsolved crimes to solve");
@@ -88,17 +92,17 @@ public class CrimeApp {
     // EFFECTS: prompt the user for crime details and adds
     //          a new crime to the database
     private void addCrimeRecord() {
-        System.out.println("Enter the crime type: ");
+        System.out.print("Enter the crime type: ");
         String type = input.next();
 
-        System.out.println("Enter location of the crime: ");
+        System.out.print("Enter location of the crime: ");
         String location = input.next();
 
-        System.out.println("Enter date of crime (yyyy-mm-dd): ");
+        System.out.print("Enter date of crime (yyyy-mm-dd): ");
         String dateInput = input.next();
         LocalDate date = LocalDate.parse(dateInput);
 
-        System.out.println("Enter the details/description (press Enter if none): ");
+        System.out.print("Enter the details/description (press Enter if none): ");
         input.nextLine();
         String description = input.nextLine();
 
@@ -107,7 +111,7 @@ public class CrimeApp {
 
         crimeDatabase.addCrimeRecord(crimeRecord);
 
-        System.out.println("Crime record added successfully!!");
+        System.out.println("\nCrime record added successfully!!");
     }
 
     // EFFECTS: displays all crime records in the crime database
@@ -124,10 +128,23 @@ public class CrimeApp {
         }
     }
 
+    // EFFECTS: display the description or details along with the crime record
+    private void viewCrimeDescription() {
+        System.out.print("Enter the Crime ID to view description: ");
+        int id = input.nextInt();
+        CrimeRecord record = crimeDatabase.findById(id);
+
+        if (record != null) {
+            System.out.println(record.getFullDetails());
+        } else {
+            System.out.println("No crime found with that ID");
+        }
+    }
+
     // EFFECTS: prompts the user for a type or location keyword
     // and displays all matching crime records
     private void searchCrimeByKeyword() {
-        System.out.println("Enter a keyword to search crimes: ");
+        System.out.print("Enter a keyword to search crimes: ");
         String keyword = input.next();
 
         List<CrimeRecord> crimesByKeyword = crimeDatabase.searchByKeyword(keyword);
@@ -145,12 +162,12 @@ public class CrimeApp {
     // MODIFIES: CrimeRecord
     // EFFECTS: prompts the user to update the crime status
     private void markCrimeStatus() {
-        System.out.println("Enter crime ID to update: ");
+        System.out.print("Enter crime ID to update: ");
         int id = input.nextInt();
         CrimeRecord record = crimeDatabase.findById(id);
 
         if (record == null) {
-            System.out.println("Crime not found");
+            System.out.println("No crime found with that ID");
             return;
         }
 

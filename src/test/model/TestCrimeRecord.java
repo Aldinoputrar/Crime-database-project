@@ -109,4 +109,15 @@ public class TestCrimeRecord {
         String s2 = record1.toString();
         assertTrue(s2.contains("Solved"));
     }
+    
+    @Test
+    void testGetFullDetails() {
+        record1.setDescription("Bank robbery near UBC");
+        String details = record1.getFullDetails();
+
+        assertTrue(details.contains("Bank"));
+        assertTrue(details.contains("2025"));
+        assertTrue(details.contains("UBC"));
+        assertTrue(details.contains("Unsolved"));
+    }
 }
