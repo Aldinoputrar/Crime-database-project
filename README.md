@@ -20,7 +20,7 @@ same time it is useful since a crime records system help people by keeping crime
 information organized and easier to analyze.
 
 ## User Stories
-- As a user, I want to be able to add a new crime record 
+- As a user, I want to be able to add new crime records to crime database
 - As a user, I want to be able to view a list of all recorded crimes in the system
 - As a user, I want to be able to search for crimes by type or location 
 - As a user, I want to be able to mark a crime record as solved or unsolved

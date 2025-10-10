@@ -3,6 +3,7 @@ package ui;
 import model.CrimeDatabase;
 import model.CrimeRecord;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Scanner;
 
 // Crime Records Management System
@@ -26,6 +27,8 @@ public class CrimeApp {
     // MODIFIES: this
     // EFFECTS: processes the user input
     public void runCrime() {
+        init();
+
         boolean keepRunning = true;
         String command = null;
 
@@ -33,8 +36,9 @@ public class CrimeApp {
             displayMenu();
             command = input.next().toLowerCase();
 
-            if(command.equals("q")) {
+            if (command.equals("q")) {
                 keepRunning = false;
+                quitApp();
             } else {
                 processCommand(command);
             }
@@ -48,35 +52,35 @@ public class CrimeApp {
     private void processCommand(String inputCommand) {
 
         switch (inputCommand) {
-                case "a":
-                    addCrimeRecord();
-                    break;
-                case "v":
-                    viewAllCrimes();
-                    break;
-                case "s":
-                    searchCrimeByKeyword();
-                    break;
-                case "m":
-                    markCrimeStatus();
-                    break;
-                case "u":
-                    displayCrimesToSolve();
-                    break;
-                default:
-                    System.out.println("Invalid input...");
-            }
+            case "a":
+                addCrimeRecord();
+                break;
+            case "v":
+                viewAllCrimes();
+                break;
+            case "s":
+                searchCrimeByKeyword();
+                break;
+            case "m":
+                markCrimeStatus();
+                break;
+            case "u":
+                displayCrimesToSolve();
+                break;
+            default:
+                System.out.println("Invalid input...");
         }
+    }
     
 
     // EFFECTS: displays menu of options to user
     private void displayMenu() {
         System.out.println("\nSelect from: ");
         System.out.println("\ta -> add a new crime");
-        System.out.println("\tv view all crimes");
-        System.out.println("\t search crime by keyword");
+        System.out.println("\tv -> view all crimes");
+        System.out.println("\ts -> search crime by keyword");
         System.out.println("\tm -> mark crime status as solved/unsolved");
-        System.out.println("\tu display unsolved crimes to solve");
+        System.out.println("\tu -> display unsolved crimes to solve");
         System.out.println("\tq -> quit");
     }
 
@@ -94,7 +98,13 @@ public class CrimeApp {
         String dateInput = input.next();
         LocalDate date = LocalDate.parse(dateInput);
 
+        System.out.println("Enter the details/description (press Enter if none): ");
+        input.nextLine();
+        String description = input.nextLine();
+
         CrimeRecord crimeRecord = new CrimeRecord(type, location, date);
+        crimeRecord.setDescription(description);
+
         crimeDatabase.addCrimeRecord(crimeRecord);
 
         System.out.println("Crime record added successfully!!");
@@ -102,28 +112,78 @@ public class CrimeApp {
 
     // EFFECTS: displays all crime records in the crime database
     private void viewAllCrimes() {
-        // stub
+        List<CrimeRecord> crimes = crimeDatabase.getAllCrimes();
+
+        if (crimes.isEmpty()) {
+            System.out.println("No crimes recorded yet");
+        } else {
+            System.out.println("\nAll Recorded Crimes: ");
+            for (CrimeRecord c : crimes) {
+                System.out.println(c);
+            }
+        }
     }
 
     // EFFECTS: prompts the user for a type or location keyword
     // and displays all matching crime records
     private void searchCrimeByKeyword() {
-        // stub
+        System.out.println("Enter a keyword to search crimes: ");
+        String keyword = input.next();
+
+        List<CrimeRecord> crimesByKeyword = crimeDatabase.searchByKeyword(keyword);
+
+        if (crimesByKeyword.isEmpty()) {
+            System.out.println("No crimes matched your search.");
+        } else {
+            System.out.println("\nSearch Results: ");
+            for (CrimeRecord c : crimesByKeyword) {
+                System.out.println(c);
+            }
+        }
     }
 
     // MODIFIES: CrimeRecord
     // EFFECTS: prompts the user to update the crime status
     private void markCrimeStatus() {
-        // stub
+        System.out.println("Enter crime ID to update: ");
+        int id = input.nextInt();
+        CrimeRecord record = crimeDatabase.findById(id);
+
+        if (record == null) {
+            System.out.println("Crime not found");
+            return;
+        }
+
+        System.out.println("Mark as solved? (y/n): ");
+        String choice = input.next().toLowerCase();
+        
+        if (choice.equals("y")) {
+            record.markAsSolved();
+        } else if (choice.equals("n")) {
+            record.markAsUnsolved();
+        } else {
+            System.out.println("Invalid input");
+        }
     }
 
     // EFFECTS: displays all unsolved crimes
     private void displayCrimesToSolve() {
-        // stub
+        List<CrimeRecord> unsolvedCrimes = crimeDatabase.getUnsolvedCrimes();
+
+        if (unsolvedCrimes.isEmpty()) {
+            System.out.println("No unsolved crimes found");
+        } else {
+            System.out.println("=== Unsolved Crimes ===");
+
+            for (CrimeRecord u : unsolvedCrimes) {
+                System.out.println(u);
+            }
+        }
     }
 
     // EFFECTS: exits the program
     private void quitApp() {
-        // stub
+        System.out.println("\nThank you for using the Crime Management System");
+        System.out.println("Have a great life!!");
     }
 }

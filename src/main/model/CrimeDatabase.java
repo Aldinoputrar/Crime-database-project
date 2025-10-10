@@ -13,6 +13,7 @@ public class CrimeDatabase {
     public CrimeDatabase() {
         records = new ArrayList<>();
     }
+
     // EFFECTS: add a crime record to the database
     public void addCrimeRecord(CrimeRecord record) {
         records.add(record);
@@ -28,7 +29,7 @@ public class CrimeDatabase {
     public List<CrimeRecord> searchByKeyword(String keyword) {
         List<CrimeRecord> result = new ArrayList<>();
         for (CrimeRecord crime : records) {
-            if(crime.matchesSearch(keyword)) {
+            if (crime.matchesSearch(keyword)) {
                 result.add(crime);
             }
         }
@@ -40,7 +41,7 @@ public class CrimeDatabase {
     public List<CrimeRecord> getSolvedCrimes() {
         List<CrimeRecord> solved = new ArrayList<>();
         for (CrimeRecord crime : records) {
-            if(crime.getSolvedStatus()) {
+            if (crime.getSolvedStatus()) {
                 solved.add(crime);
             }
         }
@@ -52,7 +53,7 @@ public class CrimeDatabase {
     public List<CrimeRecord> getUnsolvedCrimes() {
         List<CrimeRecord> unsolved = new ArrayList<>();
         for (CrimeRecord crime : records) {
-            if(!crime.getSolvedStatus()) {
+            if (!crime.getSolvedStatus()) {
                 unsolved.add(crime);
             }
         }
@@ -64,7 +65,7 @@ public class CrimeDatabase {
     //          returns the record if founded, otherwise return null
     public CrimeRecord findById(int id) {
         for (CrimeRecord crime : records) {
-            if(crime.getId() == id) {
+            if (crime.getId() == id) {
                 return crime;
             }
         }

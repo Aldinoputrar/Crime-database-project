@@ -89,13 +89,13 @@ public class CrimeRecord {
     @Override
     public String toString() {
         String status;
-        if(isSolved) {
+        if (isSolved) {
             status = "Solved";
         } else {
             status = "Unsolved";
         }
 
-        return "[id = " + id + ", type = " + type + ", Location = " + location
-        + ", date = " + date + ", status = " + status + "]";
+        return "[id = " + id + ", type = " + type + ", Location = " + location 
+            + ", date = " + date + ", description: " + description + ", status = " + status + "]";
     }
 }
