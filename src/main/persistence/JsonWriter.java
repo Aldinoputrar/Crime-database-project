@@ -2,11 +2,13 @@ package persistence;
 
 import java.io.FileNotFoundException;
 
+import model.CrimeDatabase;
+
 // Represents a writer that writes JSON representation of CrimeDatabase to file
 public class JsonWriter {
     
     // EFFECTS: constructs writer to write to destination file
-    public JsonWriter() {
+    public JsonWriter(String destination) {
         // stub
     }
 
@@ -19,19 +21,19 @@ public class JsonWriter {
 
     // MODIFIES: this
     // EFFECTS: writes JSON representation of crime database to file
-    public void write() {
-
+    public void write(CrimeDatabase db) {
+        // stub
     }
 
     // MODIFIES: this
     // EFFECTS: closes writer
     public void close() {
-
+        // stub
     }
 
     // MODIFIES: this
     // EFFECTS: writes string to file
-    public void saveToFile() {
-
+    public void saveToFile(String json) {
+        // stub
     }
 }

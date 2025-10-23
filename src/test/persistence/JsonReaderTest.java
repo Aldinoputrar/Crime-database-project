@@ -3,6 +3,7 @@ package persistence;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.Test;
@@ -43,10 +44,10 @@ public class JsonReaderTest extends JsonTest {
             CrimeDatabase db = reader.read();
             List<CrimeRecord> records = db.getAllCrimes();
             assertEquals(2, records.size());
-            checkCrimeRecord("Theft","Vancouver", "Stolen Ipad", false, records.get(0));
-            checkCrimeRecord("Homicide", "Burnaby", "Family Murder", true, records.get(1));
+            checkCrimeRecord("Theft","Vancouver", "Stolen Ipad", false, LocalDate.of(2024, 5, 10), records.get(0));
+            checkCrimeRecord("Homicide", "Burnaby", "Family Murder", true, LocalDate.of(2023, 8, 22), records.get(1));
         } catch (IOException e) {
-            fail ("Could not read from file");
+            fail("Could not read from file");
         }
     }
 }
