@@ -3,6 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 // Represents a database that stores and manage crime records
 public class CrimeDatabase {
     private List<CrimeRecord> records;
@@ -71,5 +74,15 @@ public class CrimeDatabase {
         }
 
         return null;
+    }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        for (CrimeRecord record : records) {
+            jsonArray.put(record.toJson());
+        }
+        json.put("records", jsonArray);
+        return json;
     }
 }

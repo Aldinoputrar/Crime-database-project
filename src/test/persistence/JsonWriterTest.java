@@ -63,7 +63,7 @@ public class JsonWriterTest extends JsonTest {
             db = reader.read();
             assertEquals(2, db.getAllCrimes().size());
 
-            checkCrimeRecord("Theft", "Vancouver", "Stolen bike", false, LocalDate.of(2024, 5, 10),
+            checkCrimeRecord("Theft", "Vancouver", "Stolen Ipad", false, LocalDate.of(2024, 5, 10),
                     db.getAllCrimes().get(0));
             checkCrimeRecord("Homicide", "Burnaby", "Family Murder", true, LocalDate.of(2023, 8, 22),
                     db.getAllCrimes().get(1));

@@ -2,6 +2,8 @@ package model;
 
 import java.time.LocalDate;
 
+import org.json.JSONObject;
+
 // Represents a crime record with an id, type, location, date, description, and solved status
 public class CrimeRecord {
     private static int nextCrimeId = 1;
@@ -101,5 +103,15 @@ public class CrimeRecord {
     // EFFECTS: returns a string representation of description/details of the crime
     public String getFullDetails() {
         return toString() + "\nDescription: " + description;
+    }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("type", type);
+        json.put("location", location);
+        json.put("description", description);
+        json.put("solved", isSolved);
+        json.put("date", date.toString());
+        return json;
     }
 }

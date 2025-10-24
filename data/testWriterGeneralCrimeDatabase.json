@@ -1,0 +1,16 @@
+{"records": [
+    {
+        "date": "2024-05-10",
+        "description": "Stolen Ipad",
+        "solved": false,
+        "location": "Vancouver",
+        "type": "Theft"
+    },
+    {
+        "date": "2023-08-22",
+        "description": "Family Murder",
+        "solved": true,
+        "location": "Burnaby",
+        "type": "Homicide"
+    }
+]}
