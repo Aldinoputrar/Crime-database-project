@@ -6,8 +6,10 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 // Represents a database that stores and manage crime records
-public class CrimeDatabase {
+public class CrimeDatabase implements Writable {
     private List<CrimeRecord> records;
 
     /*
@@ -77,13 +79,22 @@ public class CrimeDatabase {
         return null;
     }
 
+    // EFFECTS: returns this crime database as a JSON Object
+    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("records", recordsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns all crime records in this database as a JSON array
+    private JSONArray recordsToJson() {
         JSONArray jsonArray = new JSONArray();
+
         for (CrimeRecord record : records) {
             jsonArray.put(record.toJson());
         }
-        json.put("records", jsonArray);
-        return json;
+
+        return jsonArray;
     }
 }

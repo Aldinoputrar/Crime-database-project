@@ -23,7 +23,7 @@ public class CrimeApp {
     private JsonReader jsonReader;
 
     // EFFECTS: creates an instance of the CrimeApp console ui system
-    public CrimeApp() {
+    public CrimeApp() throws FileNotFoundException {
         runCrime();
     }
 

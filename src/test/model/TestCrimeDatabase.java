@@ -112,7 +112,7 @@ public class TestCrimeDatabase {
     }
 
     @Test
-    void testToJson() {
+    void testToJsonAndRecordsToJson() {
         record1.setDescription("Bank Robbery");
         record2.setDescription("Downtown Homicide");
         listCrimes.addCrimeRecord(record1);

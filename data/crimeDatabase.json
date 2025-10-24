@@ -1,16 +1,16 @@
 {"records": [
     {
-        "date": "2025-10-05",
-        "description": "Family Murder",
+        "date": "2025-10-14",
+        "description": "Stolen apple pencil",
         "solved": false,
         "location": "Vancouver",
-        "type": "Homicide"
+        "type": "Theft"
     },
     {
-        "date": "2024-10-08",
-        "description": "Stolen Ipad",
+        "date": "2025-12-04",
+        "description": "A family was murdered by a man",
         "solved": false,
         "location": "Burnaby",
-        "type": "Theft"
+        "type": "Homicide"
     }
 ]}

@@ -4,8 +4,10 @@ import java.time.LocalDate;
 
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 // Represents a crime record with an id, type, location, date, description, and solved status
-public class CrimeRecord {
+public class CrimeRecord implements Writable {
     private static int nextCrimeId = 1;
     private int id;                  // Unique id each crime record
     private String type;             // type of crime (e.g. theft, assault)
@@ -105,6 +107,8 @@ public class CrimeRecord {
         return toString() + "\nDescription: " + description;
     }
 
+    // EFFECTS: returns this crime record as JSON object 
+    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("type", type);
