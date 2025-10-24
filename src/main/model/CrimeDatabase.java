@@ -17,6 +17,7 @@ public class CrimeDatabase {
         records = new ArrayList<>();
     }
 
+    // MODIFIES: this
     // EFFECTS: add a crime record to the database
     public void addCrimeRecord(CrimeRecord record) {
         records.add(record);

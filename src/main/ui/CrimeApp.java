@@ -2,6 +2,9 @@ package ui;
 
 import model.CrimeDatabase;
 import model.CrimeRecord;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
@@ -11,8 +14,11 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 @ExcludeFromJacocoGeneratedReport
 // Crime Records Management System
 public class CrimeApp {
+    private static final String JSON_STORE = "./data/crimeDatabase.json";
     private CrimeDatabase crimeDatabase;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: creates an instance of the CrimeApp console ui system
     public CrimeApp() {
@@ -25,6 +31,8 @@ public class CrimeApp {
         crimeDatabase = new CrimeDatabase();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     // MODIFIES: this
@@ -73,6 +81,12 @@ public class CrimeApp {
             case "u":
                 displayCrimesToSolve();
                 break;
+            case "sv":
+                saveCrimeDatabase();
+                break;
+            case "l":
+                loadCrimeDatabase();
+                break;
             default:
                 System.out.println("Invalid input...");
         }
@@ -88,6 +102,8 @@ public class CrimeApp {
         System.out.println("\ts -> search crime by keyword");
         System.out.println("\tm -> mark crime status as solved/unsolved");
         System.out.println("\tu -> display unsolved crimes to solve");
+        System.out.println("\tsv -> save crime database to file");
+        System.out.println("\tl -> load crime database from file");
         System.out.println("\tq -> quit");
     }
 
@@ -199,6 +215,17 @@ public class CrimeApp {
                 System.out.println(u);
             }
         }
+    }
+
+    // EFFECTS: save the crime database to file
+    private void saveCrimeDatabase() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads the crime database from file
+    private void loadCrimeDatabase() {
+        //stub
     }
 
     // EFFECTS: exits the program
