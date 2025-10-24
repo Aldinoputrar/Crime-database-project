@@ -10,7 +10,7 @@ import model.CrimeRecord;
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
     protected void checkCrimeRecord(String type, String location, String description,
-    boolean isSolved, LocalDate date, CrimeRecord record) {
+                boolean isSolved, LocalDate date, CrimeRecord record) {
         assertEquals(type, record.getType());
         assertEquals(location, record.getLocation());
         assertEquals(description, record.getDescription());

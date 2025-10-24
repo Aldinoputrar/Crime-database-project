@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import java.time.LocalDate;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import model.CrimeDatabase;
 import model.CrimeRecord;
@@ -67,7 +67,7 @@ public class JsonWriterTest extends JsonTest {
                     db.getAllCrimes().get(0));
             checkCrimeRecord("Homicide", "Burnaby", "Family Murder", true, LocalDate.of(2023, 8, 22),
                     db.getAllCrimes().get(1));
-                    
+
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }

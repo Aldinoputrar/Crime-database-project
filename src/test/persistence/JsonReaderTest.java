@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.CrimeDatabase;
@@ -28,7 +28,7 @@ public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderEmptyCrimeDatabase() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyCrimeDatabse.json");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyCrimeDatabase.json");
         try {
             CrimeDatabase db = reader.read();
             assertEquals(0, db.getAllCrimes().size());
