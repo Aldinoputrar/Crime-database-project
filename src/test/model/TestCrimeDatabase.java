@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -107,5 +109,24 @@ public class TestCrimeDatabase {
         assertEquals(record1, listCrimes.findById(record1.getId()));
         assertEquals(record3, listCrimes.findById(record3.getId()));
         assertNull(listCrimes.findById(101));
+    }
+
+    @Test
+    void testToJson() {
+        record1.setDescription("Bank Robbery");
+        record2.setDescription("Downtown Homicide");
+        listCrimes.addCrimeRecord(record1);
+        listCrimes.addCrimeRecord(record2);
+
+        JSONObject json = listCrimes.toJson();
+
+        assertTrue(json.has("records"));
+        JSONArray jsonArray = json.getJSONArray("records");
+        assertEquals(2, jsonArray.length());
+
+        JSONObject jsonCrime1 = jsonArray.getJSONObject(0);
+        assertEquals("Robbery", jsonCrime1.getString("type"));
+        assertEquals("Downtown", jsonCrime1.getString("location"));
+        assertEquals("Bank Robbery", jsonCrime1.getString("description"));
     }
 }

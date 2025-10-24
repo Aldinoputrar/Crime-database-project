@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -122,5 +123,19 @@ public class TestCrimeRecord {
         assertTrue(details.contains("2025"));
         assertTrue(details.contains("UBC"));
         assertTrue(details.contains("Unsolved"));
+    }
+
+    @Test
+    void testToJson() {
+        record1.setDescription("Robbery in ScotiaBank");
+        record1.markAsSolved();
+
+        JSONObject json = record1.toJson();
+
+        assertEquals("Robbery", json.getString("type"));
+        assertEquals("Vancouver", json.getString("location"));
+        assertEquals("Robbery in ScotiaBank", json.getString("description"));
+        assertEquals(date1.toString(), json.getString("date"));
+        assertTrue(json.getBoolean("solved"));
     }
 }
