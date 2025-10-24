@@ -5,6 +5,8 @@ import model.CrimeRecord;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
@@ -72,7 +74,7 @@ public class CrimeApp {
             case "d":
                 viewCrimeDescription();
                 break;
-            case "s":
+            case "f":
                 searchCrimeByKeyword();
                 break;
             case "m":
@@ -81,7 +83,7 @@ public class CrimeApp {
             case "u":
                 displayCrimesToSolve();
                 break;
-            case "sv":
+            case "s":
                 saveCrimeDatabase();
                 break;
             case "l":
@@ -99,10 +101,10 @@ public class CrimeApp {
         System.out.println("\ta -> add a new crime");
         System.out.println("\tv -> view all crimes");
         System.out.println("\td -> view crime description");
-        System.out.println("\ts -> search crime by keyword");
+        System.out.println("\tf -> search crime by keyword");
         System.out.println("\tm -> mark crime status as solved/unsolved");
         System.out.println("\tu -> display unsolved crimes to solve");
-        System.out.println("\tsv -> save crime database to file");
+        System.out.println("\ts -> save crime database to file");
         System.out.println("\tl -> load crime database from file");
         System.out.println("\tq -> quit");
     }
@@ -219,13 +221,25 @@ public class CrimeApp {
 
     // EFFECTS: save the crime database to file
     private void saveCrimeDatabase() {
-        //stub
+        try {
+            jsonWriter.open();
+            jsonWriter.write(crimeDatabase);
+            jsonWriter.close();
+            System.out.println("Crime database saved to" + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: loads the crime database from file
     private void loadCrimeDatabase() {
-        //stub
+        try {
+            crimeDatabase = jsonReader.read();
+            System.out.println("Crime Database loaded from" + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to load from file: " + JSON_STORE);
+        }
     }
 
     // EFFECTS: exits the program
