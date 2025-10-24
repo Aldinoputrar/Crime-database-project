@@ -62,8 +62,8 @@ public class CrimeApp {
 
     // MODIFIES: this
     // EFFECTS: process the user command
+    @SuppressWarnings("methodlength") 
     private void processCommand(String inputCommand) {
-
         switch (inputCommand) {
             case "a":
                 addCrimeRecord();
