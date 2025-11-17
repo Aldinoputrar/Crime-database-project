@@ -1,6 +1,7 @@
 package ui;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 
@@ -16,6 +17,8 @@ public class CrimeAppGUI extends JFrame {
     private static final int WIDTH = 800;
     private static final int HEIGHT = 600;
     private CrimeDatabase crimes;
+    private JPanel mainPanel;
+    private CardLayout cardLayout;
 
     // EFFECTS: creates the main window of the application
     public CrimeAppGUI() {
@@ -32,6 +35,27 @@ public class CrimeAppGUI extends JFrame {
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets up card layout and all panels
+    private void mainPanels() {
+        // stub
+    }
+
+    // EFFECTS: creates the home menu panel
+    private JPanel createMenuPanel() {
+        return null;
+    }
+
+    // EFFECTS: returns a panel that provides UI components for adding a new crime record
+    private JPanel createAddCrimePanel() {
+        return null;
+    }
+
+    // EFFECTS: returns a panel that displays all crime records in the database
+    private JPanel createViewCrimesPanel() {
+        return null; 
     }
 
     private JPanel createWelcomePanel() {
