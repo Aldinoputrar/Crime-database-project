@@ -26,3 +26,19 @@ information organized and easier to analyze.
 - As a user, I want to be able to mark a crime record as solved or unsolved
 - As a user, I want to be able to save my crime records so that the data is not lost after closing the program
 - As a user, I want to be able to load my previously saved crime records when I start the program again
+
+## GUI User stories
+- As a user, I want to see a panel showing all crime records currently stored in the crime database.
+- As a user, I want to add a new crime record using a form in the GUI.
+- As a user, I want to view a subset of crime records that meet a certain condition (based on a certain type)
+- As a user, I want to save the state of my crime database to file through the GUI.
+- As a user, I want to load my crime database from file through the GUI.
+- As a user, I want a visual component  to appear as part of the interface or when certain actions occur.
+
+## Instructions for End User
+- You can view the panel that displays the CrimeRecords that have already been added to the CrimeDatabase by opening the application; the main window contains a scrollable list on the right-hand side showing all existing crime records.
+- You can generate the first required action related to the story "adding multiple CrimeRecords to a CrimeDatabase" by clicking the “Add Crime Record” button or selecting File -> Add Crime. A form will appear where you can enter type, location, description, and date.
+- You can generate the second required action related to the same user story by clicking the “View Unsolved Crimes” button or selecting Filter -> Show Unsolved Crimes. The display panel will update to show only the filtered results.
+- You can locate my visual component by looking at the top of the main window, where an image is displayed.
+- You can save the state of my application by clicking the “Save Database” button or selecting File -> Save from the menu bar.
+- You can reload the state of my application by clicking the “Load Database” button or selecting File -> Load from the menu bar. If the file exists, the crime records will be reloaded and displayed in the main panel.
