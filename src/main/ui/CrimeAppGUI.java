@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.CrimeDatabase;
@@ -77,10 +78,45 @@ public class CrimeAppGUI extends JFrame {
         return panel;
     }
 
-    // // EFFECTS: returns a panel that provides UI components for adding a new crime record
-    // private JPanel createAddCrimePanel() {
-    //     return null;
-    // }
+    // EFFECTS: returns a panel that provides UI components for adding a new crime record
+    private JPanel createAddCrimePanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(5, 1));
+
+        JLabel typeLabel = new JLabel("Crime Type: ");
+        JTextField typeField = new JTextField();
+
+        JLabel locationLabel = new JLabel("Location: ");
+        JTextField locationField = new JTextField();
+
+        JLabel dateLabel = new JLabel("Date (YYYY-MM-DD):");
+        JTextField dateField = new JTextField();
+
+        JLabel descriptionLabel = new JLabel("Description: ");
+        JTextField descriptionField = new JTextField();
+
+        JButton addButton = new JButton("Add Crime Record");
+        JButton backButton = new JButton("Back to Menu");
+
+        addButton.addActionListener(e -> {
+            // TODO:
+        });
+
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
+
+        panel.add(typeLabel);
+        panel.add(typeField);
+        panel.add(locationLabel);
+        panel.add(locationField);
+        panel.add(dateLabel);
+        panel.add(dateField);
+        panel.add(descriptionLabel);
+        panel.add(descriptionField);
+        panel.add(addButton);
+        panel.add(backButton);
+        
+        return panel;
+    }
 
     // // EFFECTS: returns a panel that displays all crime records in the database
     // private JPanel createViewCrimesPanel() {
