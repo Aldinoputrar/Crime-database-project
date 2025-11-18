@@ -4,7 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -30,33 +32,60 @@ public class CrimeAppGUI extends JFrame {
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
         setLayout(new BorderLayout());
 
-        add(createWelcomePanel(), BorderLayout.CENTER);
+        setupMainPanels();
 
-        pack();
+        setSize(WIDTH, HEIGHT);
         setLocationRelativeTo(null);
         setVisible(true);
     }
 
     // MODIFIES: this
     // EFFECTS: sets up card layout and all panels
-    private void mainPanels() {
-        // stub
+    private void setupMainPanels() {
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel();
+        mainPanel.setLayout(cardLayout);
+
+        JPanel welcomePanel = createWelcomePanel();
+        JPanel menuPanel = createMenuPanel();
+        // JPanel addCrimePanel = createAddCrimePanel();
+        // JPanel viewPanel = createViewCrimesPanel();
+
+        mainPanel.add(welcomePanel, "WELCOME");
+        mainPanel.add(menuPanel, "MENU");
+        // mainPanel.add(addCrimePanel, "ADD");
+        // mainPanel.add(viewPanel, "VIEW");
+
+        add(mainPanel, BorderLayout.CENTER);
+        cardLayout.show(mainPanel, "WELCOME");
     }
 
     // EFFECTS: creates the home menu panel
     private JPanel createMenuPanel() {
-        return null;
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(3, 1));
+
+        JButton addButton = new JButton("Add new Crime Record");
+        JButton viewButton = new JButton("View All Crime Records");
+
+        addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
+        viewButton.addActionListener(e -> cardLayout.show(mainPanel, "VIEW"));
+
+        panel.add(addButton);
+        panel.add(viewButton);
+
+        return panel;
     }
 
-    // EFFECTS: returns a panel that provides UI components for adding a new crime record
-    private JPanel createAddCrimePanel() {
-        return null;
-    }
+    // // EFFECTS: returns a panel that provides UI components for adding a new crime record
+    // private JPanel createAddCrimePanel() {
+    //     return null;
+    // }
 
-    // EFFECTS: returns a panel that displays all crime records in the database
-    private JPanel createViewCrimesPanel() {
-        return null; 
-    }
+    // // EFFECTS: returns a panel that displays all crime records in the database
+    // private JPanel createViewCrimesPanel() {
+    //     return null; 
+    // }
 
     private JPanel createWelcomePanel() {
         JPanel panel = new JPanel();
