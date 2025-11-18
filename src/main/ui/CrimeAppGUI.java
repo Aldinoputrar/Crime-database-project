@@ -7,11 +7,13 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalDate;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
@@ -53,12 +55,12 @@ public class CrimeAppGUI extends JFrame {
         JPanel welcomePanel = createWelcomePanel();
         JPanel menuPanel = createMenuPanel();
         JPanel addCrimePanel = createAddCrimePanel();
-        // JPanel viewPanel = createViewCrimesPanel();
+        JPanel viewPanel = createViewCrimesPanel();
 
         mainPanel.add(welcomePanel, "WELCOME");
         mainPanel.add(menuPanel, "MENU");
         mainPanel.add(addCrimePanel, "ADD");
-        // mainPanel.add(viewPanel, "VIEW");
+        mainPanel.add(viewPanel, "VIEW");
 
         add(mainPanel, BorderLayout.CENTER);
         cardLayout.show(mainPanel, "WELCOME");
@@ -73,7 +75,10 @@ public class CrimeAppGUI extends JFrame {
         JButton viewButton = new JButton("View All Crime Records");
 
         addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
-        viewButton.addActionListener(e -> cardLayout.show(mainPanel, "VIEW"));
+        viewButton.addActionListener(e -> {
+            mainPanel.add(createViewCrimesPanel(), "VIEW");
+            cardLayout.show(mainPanel, "VIEW");
+        });
 
         panel.add(addButton);
         panel.add(viewButton);
@@ -154,10 +159,47 @@ public class CrimeAppGUI extends JFrame {
         return panel;
     }
 
-    // // EFFECTS: returns a panel that displays all crime records in the database
-    // private JPanel createViewCrimesPanel() {
-    //     return null; 
-    // }
+    // EFFECTS: returns a panel that displays all crime records in the database
+    private JPanel createViewCrimesPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+
+        JLabel title = new JLabel("All Crime Records", JLabel.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+        panel.add(title, BorderLayout.NORTH);
+
+        panel.add(buildCrimeListPanel(), BorderLayout.CENTER);
+
+        JButton backButton = new JButton("Back to Menu");
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
+        panel.add(backButton, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    // EFFECTS: builds and returns the scrollable panel containing all crime entries (Helper)
+    private JScrollPane buildCrimeListPanel() {
+        JPanel listPanel = new JPanel();
+        listPanel.setLayout(new GridLayout(0, 1)); 
+
+        if (crimes.getAllCrimes().isEmpty()) {
+            JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
+            listPanel.add(empty);
+        } else {
+            for (CrimeRecord r : crimes.getAllCrimes()) {
+                JPanel item = new JPanel(new GridLayout(0, 1));
+                item.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+
+                item.add(new JLabel("Type: " + r.getType()));
+                item.add(new JLabel("Location: " + r.getLocation()));
+                item.add(new JLabel("Date: " + r.getDate()));
+                item.add(new JLabel("Description: " + r.getDescription()));
+
+                listPanel.add(item);
+            }
+        }
+
+        return new JScrollPane(listPanel);
+    }
 
     private JPanel createWelcomePanel() {
         JPanel panel = new JPanel(new BorderLayout());
