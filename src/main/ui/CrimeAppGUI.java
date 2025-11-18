@@ -85,7 +85,7 @@ public class CrimeAppGUI extends JFrame {
     @SuppressWarnings("methodlength")
     private JPanel createAddCrimePanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(5, 1));
+        panel.setLayout(new GridLayout(10, 1));
 
         JLabel typeLabel = new JLabel("Crime Type: ");
         JTextField typeField = new JTextField();
@@ -132,7 +132,7 @@ public class CrimeAppGUI extends JFrame {
 
             crimes.addCrimeRecord(record);
 
-            JOptionPane.showConfirmDialog(this, 
+            JOptionPane.showMessageDialog(this, 
                     "Crimes Record Added Succesfully", 
                     "Success", 
                     JOptionPane.INFORMATION_MESSAGE);
@@ -160,10 +160,17 @@ public class CrimeAppGUI extends JFrame {
     // }
 
     private JPanel createWelcomePanel() {
-        JPanel panel = new JPanel();
-        JLabel label = new JLabel("Welcome to Crime Records Manager");
+        JPanel panel = new JPanel(new BorderLayout());
+
+        JLabel label = new JLabel("Welcome to Crime Records Manager", JLabel.CENTER);
         label.setFont(new Font("Arial", Font.BOLD, 20));
-        panel.add(label);
+
+        JButton continueButton = new JButton("Continue");
+        continueButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
+
+        panel.add(label, BorderLayout.CENTER);
+        panel.add(continueButton, BorderLayout.SOUTH);
+
         return panel;
     }
 
