@@ -5,15 +5,18 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.time.LocalDate;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.CrimeDatabase;
+import model.CrimeRecord;
 
 @ExcludeFromJacocoGeneratedReport
 public class CrimeAppGUI extends JFrame {
@@ -49,12 +52,12 @@ public class CrimeAppGUI extends JFrame {
 
         JPanel welcomePanel = createWelcomePanel();
         JPanel menuPanel = createMenuPanel();
-        // JPanel addCrimePanel = createAddCrimePanel();
+        JPanel addCrimePanel = createAddCrimePanel();
         // JPanel viewPanel = createViewCrimesPanel();
 
         mainPanel.add(welcomePanel, "WELCOME");
         mainPanel.add(menuPanel, "MENU");
-        // mainPanel.add(addCrimePanel, "ADD");
+        mainPanel.add(addCrimePanel, "ADD");
         // mainPanel.add(viewPanel, "VIEW");
 
         add(mainPanel, BorderLayout.CENTER);
@@ -79,6 +82,7 @@ public class CrimeAppGUI extends JFrame {
     }
 
     // EFFECTS: returns a panel that provides UI components for adding a new crime record
+    @SuppressWarnings("methodlength")
     private JPanel createAddCrimePanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(5, 1));
@@ -99,7 +103,39 @@ public class CrimeAppGUI extends JFrame {
         JButton backButton = new JButton("Back to Menu");
 
         addButton.addActionListener(e -> {
-            // TODO:
+            String type = typeField.getText();
+            String location = locationField.getText();
+            String dateText =  dateField.getText();
+            String description = descriptionField.getText();
+
+            if (type.isEmpty() || location.isEmpty() || dateText.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please fill in type, location, and date.",
+                        "Missing Information",
+                        JOptionPane.ERROR_MESSAGE);
+                return; 
+            }
+
+            LocalDate date;
+            try {
+                date = LocalDate.parse(dateText);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, 
+                        "Invalid date format. Please use YYYY-MM-DD", 
+                        "Date Error", 
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            //Create the Crime record
+            CrimeRecord record = new CrimeRecord(type, location,  date);
+            record.setDescription(description);
+
+            crimes.addCrimeRecord(record);
+
+            JOptionPane.showConfirmDialog(this, 
+                    "Crimes Record Added Succesfully", 
+                    "Success", 
+                    JOptionPane.INFORMATION_MESSAGE);
         });
 
         backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
@@ -114,7 +150,7 @@ public class CrimeAppGUI extends JFrame {
         panel.add(descriptionField);
         panel.add(addButton);
         panel.add(backButton);
-        
+
         return panel;
     }
 
