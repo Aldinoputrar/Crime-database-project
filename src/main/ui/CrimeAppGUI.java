@@ -27,6 +27,7 @@ public class CrimeAppGUI extends JFrame {
     private CrimeDatabase crimes;
     private JPanel mainPanel;
     private CardLayout cardLayout;
+    private JPanel viewCrimesPanel;
 
     // EFFECTS: creates the main window of the application
     public CrimeAppGUI() {
@@ -186,21 +187,70 @@ public class CrimeAppGUI extends JFrame {
             listPanel.add(empty);
         } else {
             for (CrimeRecord r : crimes.getAllCrimes()) {
-                JPanel item = new JPanel(new GridLayout(0, 1));
-                item.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
-
-                item.add(new JLabel("Type: " + r.getType()));
-                item.add(new JLabel("Location: " + r.getLocation()));
-                item.add(new JLabel("Date: " + r.getDate()));
-                item.add(new JLabel("Description: " + r.getDescription()));
-
-                listPanel.add(item);
+                listPanel.add(buildCrimeItem(r));
             }
         }
 
         return new JScrollPane(listPanel);
     }
 
+    // EFFECTS: builds a single crime entry panel
+    private JPanel buildCrimeItem(CrimeRecord r) {
+        
+        JPanel item = new JPanel(new GridLayout(0, 1));
+        item.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+
+        item.add(new JLabel("Type: " + r.getType()));
+        item.add(new JLabel("Location: " + r.getLocation()));
+        item.add(new JLabel("Date: " + r.getDate()));
+        item.add(new JLabel("Description: " + r.getDescription()));
+
+        buildMarkSolvedSection(r, item);
+
+        return item;
+    }    
+    
+    // EFFECTS: adds the status label and "Mark As Solved" button (if needed)
+    private void buildMarkSolvedSection(CrimeRecord r, JPanel itemPanel) {
+
+        // Status label
+        JLabel statusLabel = new JLabel("Status: " + (r.getSolvedStatus() ? "SOLVED" : "UNSOLVED"));
+        itemPanel.add(statusLabel);
+
+        if (!r.getSolvedStatus()) {
+            JButton solveButton = new JButton("Mark As Solved");
+
+            solveButton.addActionListener(e -> {
+                r.markAsSolved();
+                JOptionPane.showMessageDialog(this, 
+                        "Crime Marked As Solved!", 
+                        "Updated", 
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                        
+                refreshViewCrimesPanel();
+            });
+            itemPanel.add(solveButton);
+        }
+    }
+
+    // EFFECTS: refresh the view crime panels after changes are made
+    private void refreshViewCrimesPanel() {
+        if (viewCrimesPanel != null) {
+            mainPanel.remove(viewCrimesPanel);
+        }
+
+        viewCrimesPanel = createViewCrimesPanel();
+        mainPanel.add(viewCrimesPanel, "VIEW");
+
+        mainPanel.revalidate();
+        mainPanel.repaint();
+        cardLayout.show(mainPanel, "VIEW");
+    }
+
+
+    
+    // EFFECTS: Crate A Panel with Continue button and Welcoming message
     private JPanel createWelcomePanel() {
         JPanel panel = new JPanel(new BorderLayout());
 
