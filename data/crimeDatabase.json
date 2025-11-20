@@ -1,16 +1,16 @@
 {"records": [
     {
-        "date": "2025-10-14",
-        "description": "Stolen apple pencil",
-        "solved": false,
+        "date": "2020-02-02",
+        "description": "A Murder B",
+        "solved": true,
         "location": "Vancouver",
-        "type": "Theft"
+        "type": "Homicide"
     },
     {
-        "date": "2025-12-04",
-        "description": "A family was murdered by a man",
+        "date": "2020-02-02",
+        "description": "C Frauded D",
         "solved": false,
-        "location": "Burnaby",
-        "type": "Homicide"
+        "location": "Vancouver",
+        "type": "Fraud"
     }
 ]}

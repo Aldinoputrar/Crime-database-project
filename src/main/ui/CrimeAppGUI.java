@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -21,9 +22,15 @@ import javax.swing.JTextField;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.CrimeDatabase;
 import model.CrimeRecord;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 @ExcludeFromJacocoGeneratedReport
 public class CrimeAppGUI extends JFrame {
+    private static final String JSON_STORE = "./data/crimeDatabase.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     private static final int WIDTH = 800;
     private static final int HEIGHT = 600;
     private CrimeDatabase crimes;
@@ -35,6 +42,8 @@ public class CrimeAppGUI extends JFrame {
     // EFFECTS: creates the main window of the application
     public CrimeAppGUI() {
         crimes = new CrimeDatabase();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
 
         setTitle("Crime Records Manager");
 
@@ -77,12 +86,14 @@ public class CrimeAppGUI extends JFrame {
     // EFFECTS: creates the home menu panel
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(4, 1));
+        panel.setLayout(new GridLayout(3, 2));
 
         JButton addButton = new JButton("Add new Crime Record");
         JButton viewButton = new JButton("View All Crime Records");
         JButton viewUnsolvedBtn = new JButton("View Unsolved Crimes");
         JButton searchButton = new JButton("Search Crimes");
+        JButton saveButton = new JButton("Save Records");
+        JButton loadButton = new JButton("Load Records");
 
         addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
         viewButton.addActionListener(e -> {
@@ -97,11 +108,15 @@ public class CrimeAppGUI extends JFrame {
             mainPanel.add(createSearchCrimesPanel(), "SEARCH");
             cardLayout.show(mainPanel, "SEARCH");
         });
+        saveButton.addActionListener(e -> saveCrimeDatabase());
+        loadButton.addActionListener(e -> loadCrimeDatabase());
 
         panel.add(addButton);
         panel.add(viewButton);
         panel.add(viewUnsolvedBtn);
         panel.add(searchButton);
+        panel.add(saveButton);
+        panel.add(loadButton);
 
         return panel;
     }
@@ -332,6 +347,7 @@ public class CrimeAppGUI extends JFrame {
         mainPanel.repaint();
         cardLayout.show(mainPanel, "UNSOLVED");
     }
+
     // EFFECTS: returns a panel that displays all crime records based on keyword
     private JPanel createSearchCrimesPanel() {
         JPanel panel = new JPanel(new BorderLayout());
@@ -397,6 +413,43 @@ public class CrimeAppGUI extends JFrame {
         return panel;
     }
 
+    // EFFECTS: save the crime database to file
+    private void saveCrimeDatabase() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(crimes);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this,
+                    "Crime records successfully saved!",
+                    "Save Successful",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                        "Unable to save to file: " + JSON_STORE,
+                        "Save Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // EFFECTS: loads the crime database from file
+    private void loadCrimeDatabase() {
+        try {
+            crimes = jsonReader.read();
+
+            refreshViewCrimesPanel();
+            refreshViewUnsolvedCrimesPanel();
+
+            JOptionPane.showMessageDialog(this,
+                    "Crime records successfully saved!",
+                    "Save Successful",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Unable to save to file: " + JSON_STORE,
+                    "Save Error",
+                    JOptionPane.ERROR_MESSAGE);        
+        }
+    }
 
     public static void main(String[] args) {
         new CrimeAppGUI();

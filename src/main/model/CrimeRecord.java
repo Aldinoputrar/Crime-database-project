@@ -81,11 +81,12 @@ public class CrimeRecord implements Writable {
         isSolved = false;
     }
 
-    // EFFECTS: returns true if the keyword is found in the type or location
+    // EFFECTS: returns true if the keyword is found in the type or location or description
     public boolean matchesSearch(String keyword) {
         String lowKeyword = keyword.toLowerCase();
         return type.toLowerCase().contains(lowKeyword) 
-            || location.toLowerCase().contains(lowKeyword);
+            || location.toLowerCase().contains(lowKeyword)
+            || description.toLowerCase().contains(lowKeyword);
     }
 
     // EFFECTS: returns a string representation of crime record
