@@ -6,11 +6,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -95,6 +97,9 @@ public class CrimeAppGUI extends JFrame {
         JButton saveButton = new JButton("Save Records");
         JButton loadButton = new JButton("Load Records");
 
+        JLabel logo = new JLabel(loadImage("crime.png", 100, 100));
+        logo.setHorizontalAlignment(JLabel.CENTER);
+
         addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
         viewButton.addActionListener(e -> {
             mainPanel.add(createViewCrimesPanel(), "VIEW");
@@ -117,6 +122,7 @@ public class CrimeAppGUI extends JFrame {
         panel.add(searchButton);
         panel.add(saveButton);
         panel.add(loadButton);
+        panel.add(logo);
 
         return panel;
     }
@@ -217,8 +223,9 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1)); 
 
         if (crimes.getAllCrimes().isEmpty()) {
-            JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
-            listPanel.add(empty);
+            // JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
+            // listPanel.add(empty);
+            return new JScrollPane(makeEmptyState("No crime records found."));
         } else {
             for (CrimeRecord r : crimes.getAllCrimes()) {
                 listPanel.add(buildCrimeItem(r));
@@ -234,8 +241,9 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1)); 
 
         if (list.isEmpty()) {
-            JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
-            listPanel.add(empty);
+            // JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
+            // listPanel.add(empty);
+            return new JScrollPane(makeEmptyState("No crime records found."));
         } else {
             for (CrimeRecord r : list) {
                 listPanel.add(buildCrimeItem(r));
@@ -255,6 +263,7 @@ public class CrimeAppGUI extends JFrame {
         item.add(new JLabel("Location: " + r.getLocation()));
         item.add(new JLabel("Date: " + r.getDate()));
         item.add(new JLabel("Description: " + r.getDescription()));
+        item.add(makeStatusIcon(r.getSolvedStatus()));
 
         buildMarkSolvedSection(r, item);
 
@@ -273,11 +282,11 @@ public class CrimeAppGUI extends JFrame {
 
             solveButton.addActionListener(e -> {
                 r.markAsSolved();
-                JOptionPane.showMessageDialog(this, 
-                        "Crime Marked As Solved!", 
-                        "Updated", 
-                        JOptionPane.INFORMATION_MESSAGE);
-
+                // JOptionPane.showMessageDialog(this, 
+                //         "Crime Marked As Solved!", 
+                //         "Updated", 
+                //         JOptionPane.INFORMATION_MESSAGE);
+                showImagePopup("checked.png", "Crime Marked As Solved!");
                         
                 refreshViewCrimesPanel();
                 refreshViewUnsolvedCrimesPanel();
@@ -323,8 +332,9 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1));
 
         if (crimes.getUnsolvedCrimes().isEmpty()) {
-            JLabel empty = new JLabel("No unsolved crime records found", JLabel.CENTER);
-            listPanel.add(empty);
+            // JLabel empty = new JLabel("No unsolved crime records found", JLabel.CENTER);
+            // listPanel.add(empty);
+            return new JScrollPane(makeEmptyState("No unsolved crime record found."));
         } else {
             for (CrimeRecord r : crimes.getUnsolvedCrimes()) {
                 listPanel.add(buildCrimeItem(r));
@@ -358,6 +368,9 @@ public class CrimeAppGUI extends JFrame {
 
         // TOP INPUT BAR
         JPanel topBar = new JPanel(new FlowLayout());
+        JLabel searchIcon = new JLabel(loadImage("search.png", 24, 24));
+        topBar.add(searchIcon);
+
         JTextField searchField = new JTextField(20);
         JButton searchButton = new JButton("Search");
         
@@ -384,7 +397,8 @@ public class CrimeAppGUI extends JFrame {
                 List<CrimeRecord> results = crimes.searchByKeyword(keyword);
 
                 if (results.isEmpty()) {
-                    resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
+                    // resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
+                    resultsCrimes.add(makeEmptyState("No matching crime records found."));
                 } else {
                     resultsCrimes.add(buildCrimeListPanel(results), BorderLayout.CENTER);
                 }
@@ -407,8 +421,12 @@ public class CrimeAppGUI extends JFrame {
         JButton continueButton = new JButton("Continue");
         continueButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
 
-        panel.add(label, BorderLayout.CENTER);
+        JLabel pic = new JLabel(loadImage("crimeScene.png", 200, 200));
+        pic.setHorizontalAlignment(JLabel.CENTER);
+
+        panel.add(label, BorderLayout.NORTH);
         panel.add(continueButton, BorderLayout.SOUTH);
+        panel.add(pic, BorderLayout.CENTER);
 
         return panel;
     }
@@ -419,10 +437,11 @@ public class CrimeAppGUI extends JFrame {
             jsonWriter.open();
             jsonWriter.write(crimes);
             jsonWriter.close();
-            JOptionPane.showMessageDialog(this,
-                    "Crime records successfully saved!",
-                    "Save Successful",
-                    JOptionPane.INFORMATION_MESSAGE);
+            // JOptionPane.showMessageDialog(this,
+            //         "Crime records successfully saved!",
+            //         "Save Successful",
+            //         JOptionPane.INFORMATION_MESSAGE);
+            showImagePopup("checked.png", "Crime records successfully saved!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
                         "Unable to save to file: " + JSON_STORE,
@@ -449,6 +468,48 @@ public class CrimeAppGUI extends JFrame {
                     "Save Error",
                     JOptionPane.ERROR_MESSAGE);        
         }
+    }
+
+    // EFFECTS: load image from the file
+    private ImageIcon loadImage(String fileName, int w, int h) {
+        String path = "./images/" + fileName;
+        ImageIcon icon = new ImageIcon(path);
+        Image scaled = icon.getImage().getScaledInstance(w, h, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaled);
+    }
+
+    // EFFECTS: returns a centered panel showing an image and message
+    private JPanel makeEmptyState(String msg) {
+        JPanel panel = new JPanel(new BorderLayout());
+
+        JLabel img = new JLabel(loadImage("emptyFile.png",150, 150));
+        img.setHorizontalAlignment(JLabel.CENTER);
+
+        JLabel lbl = new JLabel(msg, JLabel.CENTER);
+
+        panel.add(img, BorderLayout.CENTER);
+        panel.add(lbl, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    // EFFECTS: returns the icon for solved/unsolved status
+    private JLabel makeStatusIcon(boolean solved) {
+        if (solved) {
+            return new JLabel(loadImage("solved.png", 20, 20));
+        } else {
+            return new JLabel(loadImage("puzzle-piece.png", 20, 20));
+        }
+    }
+
+    // EFFECTS: shows a popup with an icon and text
+    private void showImagePopup(String imgName, String msg) {
+        JPanel panel = new JPanel();
+        panel.add(new JLabel(loadImage(imgName, 40, 40)));
+        panel.add(new JLabel(msg));
+
+        JOptionPane.showMessageDialog(this, panel, "Info", 
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static void main(String[] args) {

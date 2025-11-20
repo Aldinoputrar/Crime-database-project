@@ -1,16 +1,1 @@
-{"records": [
-    {
-        "date": "2020-02-02",
-        "description": "A Murder B",
-        "solved": true,
-        "location": "Vancouver",
-        "type": "Homicide"
-    },
-    {
-        "date": "2020-02-02",
-        "description": "C Frauded D",
-        "solved": false,
-        "location": "Vancouver",
-        "type": "Fraud"
-    }
-]}
+{"records": []}
