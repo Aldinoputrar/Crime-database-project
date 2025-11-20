@@ -3,9 +3,11 @@ package ui;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalDate;
+import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -57,12 +59,16 @@ public class CrimeAppGUI extends JFrame {
         JPanel welcomePanel = createWelcomePanel();
         JPanel menuPanel = createMenuPanel();
         JPanel addCrimePanel = createAddCrimePanel();
-        JPanel viewPanel = createViewCrimesPanel();
+        // JPanel viewPanel = createViewCrimesPanel();
+        // JPanel viewUnsolvedPanel = createViewUnsolvedCrimesPanel();
+        // JPanel searchCrimePanel = createSearchCrimesPanel();
 
         mainPanel.add(welcomePanel, "WELCOME");
         mainPanel.add(menuPanel, "MENU");
         mainPanel.add(addCrimePanel, "ADD");
-        mainPanel.add(viewPanel, "VIEW");
+        // mainPanel.add(viewPanel, "VIEW");
+        // mainPanel.add(viewUnsolvedPanel, "UNSOLVED");
+        // mainPanel.add(searchCrimePanel, "SEARCH");
 
         add(mainPanel, BorderLayout.CENTER);
         cardLayout.show(mainPanel, "WELCOME");
@@ -71,11 +77,12 @@ public class CrimeAppGUI extends JFrame {
     // EFFECTS: creates the home menu panel
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(3, 1));
+        panel.setLayout(new GridLayout(4, 1));
 
         JButton addButton = new JButton("Add new Crime Record");
         JButton viewButton = new JButton("View All Crime Records");
         JButton viewUnsolvedBtn = new JButton("View Unsolved Crimes");
+        JButton searchButton = new JButton("Search Crimes");
 
         addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
         viewButton.addActionListener(e -> {
@@ -86,10 +93,15 @@ public class CrimeAppGUI extends JFrame {
             mainPanel.add(createViewUnsolvedCrimesPanel(), "UNSOLVED");
             cardLayout.show(mainPanel, "UNSOLVED");
         });
+        searchButton.addActionListener(e -> {
+            mainPanel.add(createSearchCrimesPanel(), "SEARCH");
+            cardLayout.show(mainPanel, "SEARCH");
+        });
 
         panel.add(addButton);
         panel.add(viewButton);
         panel.add(viewUnsolvedBtn);
+        panel.add(searchButton);
 
         return panel;
     }
@@ -201,6 +213,23 @@ public class CrimeAppGUI extends JFrame {
         return new JScrollPane(listPanel);
     }
 
+    // EFFECTS: builds and returns the scrollable panel containing all crime entries (Helper)
+    private JScrollPane buildCrimeListPanel(List<CrimeRecord> list) {
+        JPanel listPanel = new JPanel();
+        listPanel.setLayout(new GridLayout(0, 1)); 
+
+        if (list.isEmpty()) {
+            JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
+            listPanel.add(empty);
+        } else {
+            for (CrimeRecord r : list) {
+                listPanel.add(buildCrimeItem(r));
+            }
+        }
+
+        return new JScrollPane(listPanel);
+    }
+
     // EFFECTS: builds a single crime entry panel
     private JPanel buildCrimeItem(CrimeRecord r) {
         
@@ -303,7 +332,55 @@ public class CrimeAppGUI extends JFrame {
         mainPanel.repaint();
         cardLayout.show(mainPanel, "UNSOLVED");
     }
-    
+    // EFFECTS: returns a panel that displays all crime records based on keyword
+    private JPanel createSearchCrimesPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+
+        JLabel title = new JLabel("Search Crime Records", JLabel.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+        panel.add(title, BorderLayout.NORTH);
+
+        // TOP INPUT BAR
+        JPanel topBar = new JPanel(new FlowLayout());
+        JTextField searchField = new JTextField(20);
+        JButton searchButton = new JButton("Search");
+        
+        topBar.add(new JPanel(new FlowLayout()));
+        topBar.add(searchField);
+        topBar.add(searchButton);
+        panel.add(topBar, BorderLayout.NORTH);
+
+        JPanel resultsCrimes = new JPanel(new BorderLayout());
+        panel.add(resultsCrimes, BorderLayout.CENTER);
+
+        JButton backButton = new JButton("Back to Menu");
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
+        panel.add(backButton, BorderLayout.SOUTH);
+
+        searchButton.addActionListener(e -> {
+            String keyword = searchField.getText().trim().toLowerCase();
+
+            resultsCrimes.removeAll();
+
+            if (keyword.isEmpty()) {
+                resultsCrimes.add(new JLabel("Please enter a keyword.", JLabel.CENTER));
+            } else {
+                List<CrimeRecord> results = crimes.searchByKeyword(keyword);
+
+                if (results.isEmpty()) {
+                    resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
+                } else {
+                    resultsCrimes.add(buildCrimeListPanel(results), BorderLayout.CENTER);
+                }
+            }
+
+            resultsCrimes.revalidate();
+            resultsCrimes.repaint();
+        });
+
+        return panel;
+    }
+
     // EFFECTS: Crate A Panel with Continue button and Welcoming message
     private JPanel createWelcomePanel() {
         JPanel panel = new JPanel(new BorderLayout());
@@ -319,6 +396,7 @@ public class CrimeAppGUI extends JFrame {
 
         return panel;
     }
+
 
     public static void main(String[] args) {
         new CrimeAppGUI();
