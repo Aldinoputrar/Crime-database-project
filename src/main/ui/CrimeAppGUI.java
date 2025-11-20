@@ -28,6 +28,7 @@ public class CrimeAppGUI extends JFrame {
     private JPanel mainPanel;
     private CardLayout cardLayout;
     private JPanel viewCrimesPanel;
+    private JPanel unsolvedCrimesPanel;
 
     // EFFECTS: creates the main window of the application
     public CrimeAppGUI() {
@@ -74,15 +75,21 @@ public class CrimeAppGUI extends JFrame {
 
         JButton addButton = new JButton("Add new Crime Record");
         JButton viewButton = new JButton("View All Crime Records");
+        JButton viewUnsolvedBtn = new JButton("View Unsolved Crimes");
 
         addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
         viewButton.addActionListener(e -> {
             mainPanel.add(createViewCrimesPanel(), "VIEW");
             cardLayout.show(mainPanel, "VIEW");
         });
+        viewUnsolvedBtn.addActionListener(e -> {
+            mainPanel.add(createViewUnsolvedCrimesPanel(), "UNSOLVED");
+            cardLayout.show(mainPanel, "UNSOLVED");
+        });
 
         panel.add(addButton);
         panel.add(viewButton);
+        panel.add(viewUnsolvedBtn);
 
         return panel;
     }
@@ -229,6 +236,7 @@ public class CrimeAppGUI extends JFrame {
 
                         
                 refreshViewCrimesPanel();
+                refreshViewUnsolvedCrimesPanel();
             });
             itemPanel.add(solveButton);
         }
@@ -248,7 +256,53 @@ public class CrimeAppGUI extends JFrame {
         cardLayout.show(mainPanel, "VIEW");
     }
 
+    // EFFECTS: returns a panel that displays all unsolved crime records in the database
+    private JPanel createViewUnsolvedCrimesPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
 
+        JLabel title = new JLabel("All Unsolved Crime Records", JLabel.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+        panel.add(title, BorderLayout.NORTH);
+
+        panel.add(buildUnsolvedCrimeListPanel(), BorderLayout.CENTER);
+
+        JButton backButton = new JButton("Back to Menu");
+        backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
+        panel.add(backButton, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    // EFFECTS: builds and returns the scrollable panel containing all unsolved crime entries (helper)
+    private JScrollPane buildUnsolvedCrimeListPanel() {
+        JPanel listPanel = new JPanel();
+        listPanel.setLayout(new GridLayout(0, 1));
+
+        if (crimes.getUnsolvedCrimes().isEmpty()) {
+            JLabel empty = new JLabel("No unsolved crime records found", JLabel.CENTER);
+            listPanel.add(empty);
+        } else {
+            for (CrimeRecord r : crimes.getUnsolvedCrimes()) {
+                listPanel.add(buildCrimeItem(r));
+            }
+        }
+
+        return new JScrollPane(listPanel);
+    }
+
+    // EFFECTS: refresh the view unsolved crime panel after changes are made
+    private void refreshViewUnsolvedCrimesPanel() {
+        if (unsolvedCrimesPanel != null) {
+            mainPanel.remove(unsolvedCrimesPanel);
+        }
+
+        unsolvedCrimesPanel = createViewUnsolvedCrimesPanel();
+        mainPanel.add(unsolvedCrimesPanel, "UNSOLVED");
+
+        mainPanel.revalidate();
+        mainPanel.repaint();
+        cardLayout.show(mainPanel, "UNSOLVED");
+    }
     
     // EFFECTS: Crate A Panel with Continue button and Welcoming message
     private JPanel createWelcomePanel() {
