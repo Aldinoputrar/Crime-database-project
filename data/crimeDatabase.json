@@ -1,1 +1,7 @@
-{"records": []}
+{"records": [{
+    "date": "2020-02-02",
+    "description": "Jefferson murdered Jonathan",
+    "solved": true,
+    "location": "Vancouver",
+    "type": "Homicide"
+}]}

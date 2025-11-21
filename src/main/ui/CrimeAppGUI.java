@@ -195,6 +195,7 @@ public class CrimeAppGUI extends JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    // EFFECTS: parse Date if the format matched, otherwise shows an error message
     private LocalDate parseDateOrShowError(String text) {
         try {
             return LocalDate.parse(text.trim());

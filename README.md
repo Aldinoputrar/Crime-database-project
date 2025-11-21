@@ -39,6 +39,6 @@ information organized and easier to analyze.
 - You can view the panel that displays the CrimeRecords that have already been added to the CrimeDatabase by opening the application; the main window contains a scrollable list on the right-hand side showing all existing crime records.
 - You can generate the first required action related to the story "adding multiple CrimeRecords to a CrimeDatabase" by clicking the “Add Crime Record” button or selecting File -> Add Crime. A form will appear where you can enter type, location, description, and date.
 - You can generate the second required action related to the same user story by clicking the “View Unsolved Crimes” button or selecting Filter -> Show Unsolved Crimes. The display panel will update to show only the filtered results.
-- You can locate my visual component by looking at the top of the main window, where an image is displayed.
+- You can locate my visual component by looking on the middle of the main window, where an image is displayed. An image is also displayed on the status of the crime after you have created a crime.
 - You can save the state of my application by clicking the “Save Database” button or selecting File -> Save from the menu bar.
 - You can reload the state of my application by clicking the “Load Database” button or selecting File -> Load from the menu bar. If the file exists, the crime records will be reloaded and displayed in the main panel.
