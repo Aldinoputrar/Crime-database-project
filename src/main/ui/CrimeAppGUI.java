@@ -85,6 +85,7 @@ public class CrimeAppGUI extends JFrame {
         cardLayout.show(mainPanel, "WELCOME");
     }
 
+    @SuppressWarnings("methodlength")
     // EFFECTS: creates the home menu panel
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel();
@@ -128,76 +129,82 @@ public class CrimeAppGUI extends JFrame {
     }
 
     // EFFECTS: returns a panel that provides UI components for adding a new crime record
-    @SuppressWarnings("methodlength")
     private JPanel createAddCrimePanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(10, 1));
+        JPanel panel = new JPanel(new GridLayout(10, 1));
 
-        JLabel typeLabel = new JLabel("Crime Type: ");
         JTextField typeField = new JTextField();
-
-        JLabel locationLabel = new JLabel("Location: ");
         JTextField locationField = new JTextField();
-
-        JLabel dateLabel = new JLabel("Date (YYYY-MM-DD):");
         JTextField dateField = new JTextField();
-
-        JLabel descriptionLabel = new JLabel("Description: ");
         JTextField descriptionField = new JTextField();
+
+        panel.add(new JLabel("Crime Type:"));
+        panel.add(typeField);
+        panel.add(new JLabel("Location:"));
+        panel.add(locationField);
+        panel.add(new JLabel("Date (YYYY-MM-DD):"));
+        panel.add(dateField);
+        panel.add(new JLabel("Description:"));
+        panel.add(descriptionField);
 
         JButton addButton = new JButton("Add Crime Record");
         JButton backButton = new JButton("Back to Menu");
 
-        addButton.addActionListener(e -> {
-            String type = typeField.getText();
-            String location = locationField.getText();
-            String dateText =  dateField.getText();
-            String description = descriptionField.getText();
-
-            if (type.isEmpty() || location.isEmpty() || dateText.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Please fill in type, location, and date.",
-                        "Missing Information",
-                        JOptionPane.ERROR_MESSAGE);
-                return; 
-            }
-
-            LocalDate date;
-            try {
-                date = LocalDate.parse(dateText);
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, 
-                        "Invalid date format. Please use YYYY-MM-DD", 
-                        "Date Error", 
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            //Create the Crime record
-            CrimeRecord record = new CrimeRecord(type, location,  date);
-            record.setDescription(description);
-
-            crimes.addCrimeRecord(record);
-
-            JOptionPane.showMessageDialog(this, 
-                    "Crimes Record Added Succesfully", 
-                    "Success", 
-                    JOptionPane.INFORMATION_MESSAGE);
-        });
+        addButton.addActionListener(e ->
+                handleAddCrime(typeField, locationField, dateField, descriptionField));
 
         backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
 
-        panel.add(typeLabel);
-        panel.add(typeField);
-        panel.add(locationLabel);
-        panel.add(locationField);
-        panel.add(dateLabel);
-        panel.add(dateField);
-        panel.add(descriptionLabel);
-        panel.add(descriptionField);
         panel.add(addButton);
         panel.add(backButton);
 
         return panel;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Add action to add Button (create the crimes)
+    private void handleAddCrime(JTextField typeField,
+                                JTextField locationField,
+                                JTextField dateField,
+                                JTextField descriptionField) {
+
+        String type = typeField.getText().trim();
+        String location = locationField.getText().trim();
+        String dateText = dateField.getText().trim();
+        String description = descriptionField.getText().trim();
+
+        if (type.isEmpty() || location.isEmpty() || dateText.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Please fill in type, location, and date.",
+                    "Missing Information",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        LocalDate date = parseDateOrShowError(dateField.getText());
+        if (date == null) {
+            return;
+        }
+
+        CrimeRecord record = new CrimeRecord(type, location, date);
+        record.setDescription(description);
+        crimes.addCrimeRecord(record);
+
+        JOptionPane.showMessageDialog(this,
+                "Crime Record Added Successfully",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private LocalDate parseDateOrShowError(String text) {
+        try {
+            return LocalDate.parse(text.trim());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Invalid date format. Please use YYYY-MM-DD",
+                    "Date Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
     }
 
     // EFFECTS: returns a panel that displays all crime records in the database
@@ -241,8 +248,6 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1)); 
 
         if (list.isEmpty()) {
-            // JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
-            // listPanel.add(empty);
             return new JScrollPane(makeEmptyState("No crime records found."));
         } else {
             for (CrimeRecord r : list) {
@@ -270,10 +275,10 @@ public class CrimeAppGUI extends JFrame {
         return item;
     }    
     
+    // MODIFIES: this
     // EFFECTS: adds the status label and "Mark As Solved" button (if needed)
     private void buildMarkSolvedSection(CrimeRecord r, JPanel itemPanel) {
 
-        // Status label
         JLabel statusLabel = new JLabel("Status: " + (r.getSolvedStatus() ? "SOLVED" : "UNSOLVED"));
         itemPanel.add(statusLabel);
 
@@ -282,19 +287,17 @@ public class CrimeAppGUI extends JFrame {
 
             solveButton.addActionListener(e -> {
                 r.markAsSolved();
-                // JOptionPane.showMessageDialog(this, 
-                //         "Crime Marked As Solved!", 
-                //         "Updated", 
-                //         JOptionPane.INFORMATION_MESSAGE);
                 showImagePopup("checked.png", "Crime Marked As Solved!");
                         
                 refreshViewCrimesPanel();
                 refreshViewUnsolvedCrimesPanel();
+
             });
             itemPanel.add(solveButton);
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: refresh the view crime panels after changes are made
     private void refreshViewCrimesPanel() {
         if (viewCrimesPanel != null) {
@@ -306,7 +309,6 @@ public class CrimeAppGUI extends JFrame {
 
         mainPanel.revalidate();
         mainPanel.repaint();
-        cardLayout.show(mainPanel, "VIEW");
     }
 
     // EFFECTS: returns a panel that displays all unsolved crime records in the database
@@ -355,7 +357,6 @@ public class CrimeAppGUI extends JFrame {
 
         mainPanel.revalidate();
         mainPanel.repaint();
-        cardLayout.show(mainPanel, "UNSOLVED");
     }
 
     // EFFECTS: returns a panel that displays all crime records based on keyword
@@ -366,49 +367,56 @@ public class CrimeAppGUI extends JFrame {
         title.setFont(new Font("Arial", Font.BOLD, 18));
         panel.add(title, BorderLayout.NORTH);
 
-        // TOP INPUT BAR
-        JPanel topBar = new JPanel(new FlowLayout());
-        JLabel searchIcon = new JLabel(loadImage("search.png", 24, 24));
-        topBar.add(searchIcon);
-
-        JTextField searchField = new JTextField(20);
-        JButton searchButton = new JButton("Search");
-        
-        topBar.add(new JPanel(new FlowLayout()));
-        topBar.add(searchField);
-        topBar.add(searchButton);
-        panel.add(topBar, BorderLayout.NORTH);
-
         JPanel resultsCrimes = new JPanel(new BorderLayout());
+        JPanel topBar = makeSearchTopBar(resultsCrimes);
+        panel.add(topBar, BorderLayout.NORTH);
         panel.add(resultsCrimes, BorderLayout.CENTER);
 
         JButton backButton = new JButton("Back to Menu");
         backButton.addActionListener(e -> cardLayout.show(mainPanel, "MENU"));
         panel.add(backButton, BorderLayout.SOUTH);
 
-        searchButton.addActionListener(e -> {
-            String keyword = searchField.getText().trim().toLowerCase();
-
-            resultsCrimes.removeAll();
-
-            if (keyword.isEmpty()) {
-                resultsCrimes.add(new JLabel("Please enter a keyword.", JLabel.CENTER));
-            } else {
-                List<CrimeRecord> results = crimes.searchByKeyword(keyword);
-
-                if (results.isEmpty()) {
-                    // resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
-                    resultsCrimes.add(makeEmptyState("No matching crime records found."));
-                } else {
-                    resultsCrimes.add(buildCrimeListPanel(results), BorderLayout.CENTER);
-                }
-            }
-
-            resultsCrimes.revalidate();
-            resultsCrimes.repaint();
-        });
-
         return panel;
+    }
+
+    // EFFECTS: creates a top bar for searching crimes (helper)
+    private JPanel makeSearchTopBar(JPanel resultsPanel) {
+        JPanel topBar = new JPanel(new FlowLayout());
+
+        JLabel searchIcon = new JLabel(loadImage("search.png", 24, 24));
+        JTextField searchField = new JTextField(20);
+        JButton searchButton = new JButton("Search");
+
+        topBar.add(searchIcon);
+        topBar.add(searchField);
+        topBar.add(searchButton);
+
+        searchButton.addActionListener(e -> 
+                    updateSearchResults(searchField.getText().trim().toLowerCase(), resultsPanel));
+
+        return topBar;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: search the results 
+    private void updateSearchResults(String keyword, JPanel resultsPanel) {
+        resultsPanel.removeAll();
+
+        if (keyword.isEmpty()) {
+            resultsPanel.add(new JLabel("Please enter a keyword.", JLabel.CENTER));
+        } else {
+            List<CrimeRecord> results = crimes.searchByKeyword(keyword);
+
+            if (results.isEmpty()) {
+                    // resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
+                resultsPanel.add(makeEmptyState("No matching crime records found."));
+            } else {
+                resultsPanel.add(buildCrimeListPanel(results), BorderLayout.CENTER);
+            }
+        }
+
+        resultsPanel.revalidate();
+        resultsPanel.repaint();
     }
 
     // EFFECTS: Crate A Panel with Continue button and Welcoming message
@@ -431,16 +439,13 @@ public class CrimeAppGUI extends JFrame {
         return panel;
     }
 
+    // MODIFIES: this
     // EFFECTS: save the crime database to file
     private void saveCrimeDatabase() {
         try {
             jsonWriter.open();
             jsonWriter.write(crimes);
             jsonWriter.close();
-            // JOptionPane.showMessageDialog(this,
-            //         "Crime records successfully saved!",
-            //         "Save Successful",
-            //         JOptionPane.INFORMATION_MESSAGE);
             showImagePopup("checked.png", "Crime records successfully saved!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
@@ -450,6 +455,7 @@ public class CrimeAppGUI extends JFrame {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: loads the crime database from file
     private void loadCrimeDatabase() {
         try {
@@ -496,9 +502,9 @@ public class CrimeAppGUI extends JFrame {
     // EFFECTS: returns the icon for solved/unsolved status
     private JLabel makeStatusIcon(boolean solved) {
         if (solved) {
-            return new JLabel(loadImage("solved.png", 20, 20));
+            return new JLabel(loadImage("solved.png", 50, 50));
         } else {
-            return new JLabel(loadImage("puzzle-piece.png", 20, 20));
+            return new JLabel(loadImage("puzzle-piece.png", 50, 50));
         }
     }
 
