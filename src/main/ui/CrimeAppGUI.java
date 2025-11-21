@@ -70,16 +70,10 @@ public class CrimeAppGUI extends JFrame {
         JPanel welcomePanel = createWelcomePanel();
         JPanel menuPanel = createMenuPanel();
         JPanel addCrimePanel = createAddCrimePanel();
-        // JPanel viewPanel = createViewCrimesPanel();
-        // JPanel viewUnsolvedPanel = createViewUnsolvedCrimesPanel();
-        // JPanel searchCrimePanel = createSearchCrimesPanel();
 
         mainPanel.add(welcomePanel, "WELCOME");
         mainPanel.add(menuPanel, "MENU");
         mainPanel.add(addCrimePanel, "ADD");
-        // mainPanel.add(viewPanel, "VIEW");
-        // mainPanel.add(viewUnsolvedPanel, "UNSOLVED");
-        // mainPanel.add(searchCrimePanel, "SEARCH");
 
         add(mainPanel, BorderLayout.CENTER);
         cardLayout.show(mainPanel, "WELCOME");
@@ -231,8 +225,6 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1)); 
 
         if (crimes.getAllCrimes().isEmpty()) {
-            // JLabel empty = new JLabel("No crime records found.", JLabel.CENTER);
-            // listPanel.add(empty);
             return new JScrollPane(makeEmptyState("No crime records found."));
         } else {
             for (CrimeRecord r : crimes.getAllCrimes()) {
@@ -335,8 +327,6 @@ public class CrimeAppGUI extends JFrame {
         listPanel.setLayout(new GridLayout(0, 1));
 
         if (crimes.getUnsolvedCrimes().isEmpty()) {
-            // JLabel empty = new JLabel("No unsolved crime records found", JLabel.CENTER);
-            // listPanel.add(empty);
             return new JScrollPane(makeEmptyState("No unsolved crime record found."));
         } else {
             for (CrimeRecord r : crimes.getUnsolvedCrimes()) {
@@ -409,7 +399,6 @@ public class CrimeAppGUI extends JFrame {
             List<CrimeRecord> results = crimes.searchByKeyword(keyword);
 
             if (results.isEmpty()) {
-                    // resultsCrimes.add(new JLabel("No matching crime records found.", JLabel.CENTER));
                 resultsPanel.add(makeEmptyState("No matching crime records found."));
             } else {
                 resultsPanel.add(buildCrimeListPanel(results), BorderLayout.CENTER);
