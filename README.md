@@ -56,3 +56,8 @@ Wed Nov 26 18:39:02 PST 2025
 Crime marked as solved: ID 1
 Wed Nov 26 18:39:07 PST 2025
 Crime marked as solved: ID 2
+
+## Phase 4 : Task 3
+The current design works well for this project, and the UML diagram shows clear relationships between the classes. Each model class has a focused responsibility: CrimeRecord represents a single crime, CrimeDatabase manages the collection of crimes, and logging is handled by Event and EventLog. The GUI interacts with the model but does not handle any of the internal logic, which keeps responsibilities mostly separated.
+
+If I had more time, I would refactor the application by breaking the large CrimeAppGUI class into smaller GUI classes. Right now, the GUI has too many responsibilities in one place, which reduces cohesion and increases coupling inside the class. Separating screens such as the Add Crime View, Search View, and Unsolved Crimes View into their own classes would make each UI component more cohesive and easier to maintain. 
