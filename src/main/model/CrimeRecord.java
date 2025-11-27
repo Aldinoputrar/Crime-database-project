@@ -67,12 +67,16 @@ public class CrimeRecord implements Writable {
     // EFFECTS: set the description of the crime to the given description
     public void setDescription(String description) {
         this.description = description;
+        EventLog.getInstance().logEvent(
+            new Event("Description is added to Crime: ID " + id));
     }
 
     // MODIFIES: this
     // EFFECTS: marks the crime record as solved
     public void markAsSolved() {
         isSolved = true;
+        EventLog.getInstance().logEvent(
+            new Event("Crime marked as solved: ID " + id));
     }
 
     // MODIFIES: this

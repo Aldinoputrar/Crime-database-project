@@ -42,3 +42,17 @@ information organized and easier to analyze.
 - You can locate my visual component by looking on the middle of the main window, where an image is displayed. An image is also displayed on the status of the crime after you have created a crime.
 - You can save the state of my application by clicking the “Save Database” button or selecting File -> Save from the menu bar.
 - You can reload the state of my application by clicking the “Load Database” button or selecting File -> Load from the menu bar. If the file exists, the crime records will be reloaded and displayed in the main panel.
+
+## Phase 4: Task 2
+Wed Nov 26 18:38:43 PST 2025
+Description is added to Crime: ID 1
+Wed Nov 26 18:38:43 PST 2025
+Crime added: ID 1 (Theft)
+Wed Nov 26 18:38:59 PST 2025
+Description is added to Crime: ID 2
+Wed Nov 26 18:38:59 PST 2025
+Crime added: ID 2 (Homicide)
+Wed Nov 26 18:39:02 PST 2025
+Crime marked as solved: ID 1
+Wed Nov 26 18:39:07 PST 2025
+Crime marked as solved: ID 2

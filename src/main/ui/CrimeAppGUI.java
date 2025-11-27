@@ -24,6 +24,8 @@ import javax.swing.JTextField;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.CrimeDatabase;
 import model.CrimeRecord;
+import model.Event;
+import model.EventLog;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -49,7 +51,8 @@ public class CrimeAppGUI extends JFrame {
 
         setTitle("Crime Records Manager");
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        setupWindowCloseListener();
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
         setLayout(new BorderLayout());
 
@@ -58,6 +61,12 @@ public class CrimeAppGUI extends JFrame {
         setSize(WIDTH, HEIGHT);
         setLocationRelativeTo(null);
         setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets up a listener that prints event log when window closes
+    private void setupWindowCloseListener() {
+        addWindowListener(new AppCloseListener(this));
     }
 
     // MODIFIES: this
@@ -79,47 +88,83 @@ public class CrimeAppGUI extends JFrame {
         cardLayout.show(mainPanel, "WELCOME");
     }
 
-    @SuppressWarnings("methodlength")
     // EFFECTS: creates the home menu panel
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(3, 2));
+        
+        addMenuButtons(panel);
+        panel.add(createLogo());
+        
+        return panel;
+    }
 
-        JButton addButton = new JButton("Add new Crime Record");
-        JButton viewButton = new JButton("View All Crime Records");
-        JButton viewUnsolvedBtn = new JButton("View Unsolved Crimes");
-        JButton searchButton = new JButton("Search Crimes");
-        JButton saveButton = new JButton("Save Records");
-        JButton loadButton = new JButton("Load Records");
+    // EFFECTS: creates and adds all menu buttons to the panel
+    private void addMenuButtons(JPanel panel) {
+        panel.add(createAddButton());
+        panel.add(createViewButton());
+        panel.add(createViewUnsolvedButton());
+        panel.add(createSearchButton());
+        panel.add(createSaveButton());
+        panel.add(createLoadButton());
+    }
 
-        JLabel logo = new JLabel(loadImage("crime.png", 100, 100));
-        logo.setHorizontalAlignment(JLabel.CENTER);
+    // EFFECTS: creates the add crime record button
+    private JButton createAddButton() {
+        JButton button = new JButton("Add new Crime Record");
+        button.addActionListener(e -> cardLayout.show(mainPanel, "ADD"));
+        return button;
+    }
 
-        addButton.addActionListener(e -> cardLayout.show(mainPanel,"ADD"));
-        viewButton.addActionListener(e -> {
+    // EFFECTS: creates the view all crimes button
+    private JButton createViewButton() {
+        JButton button = new JButton("View All Crime Records");
+        button.addActionListener(e -> {
             mainPanel.add(createViewCrimesPanel(), "VIEW");
             cardLayout.show(mainPanel, "VIEW");
         });
-        viewUnsolvedBtn.addActionListener(e -> {
+        return button;
+    }
+
+    // EFFECTS: creates the view unsolved crimes button
+    private JButton createViewUnsolvedButton() {
+        JButton button = new JButton("View Unsolved Crimes");
+        button.addActionListener(e -> {
             mainPanel.add(createViewUnsolvedCrimesPanel(), "UNSOLVED");
             cardLayout.show(mainPanel, "UNSOLVED");
         });
-        searchButton.addActionListener(e -> {
+        return button;
+    }
+
+    // EFFECTS: creates the search crimes button
+    private JButton createSearchButton() {
+        JButton button = new JButton("Search Crimes");
+        button.addActionListener(e -> {
             mainPanel.add(createSearchCrimesPanel(), "SEARCH");
             cardLayout.show(mainPanel, "SEARCH");
         });
-        saveButton.addActionListener(e -> saveCrimeDatabase());
-        loadButton.addActionListener(e -> loadCrimeDatabase());
+        return button;
+    }
 
-        panel.add(addButton);
-        panel.add(viewButton);
-        panel.add(viewUnsolvedBtn);
-        panel.add(searchButton);
-        panel.add(saveButton);
-        panel.add(loadButton);
-        panel.add(logo);
+    // EFFECTS: creates the save records button
+    private JButton createSaveButton() {
+        JButton button = new JButton("Save Records");
+        button.addActionListener(e -> saveCrimeDatabase());
+        return button;
+    }
 
-        return panel;
+    // EFFECTS: creates the load records button
+    private JButton createLoadButton() {
+        JButton button = new JButton("Load Records");
+        button.addActionListener(e -> loadCrimeDatabase());
+        return button;
+    }
+
+    // EFFECTS: creates the logo label
+    private JLabel createLogo() {
+        JLabel logo = new JLabel(loadImage("crime.png", 100, 100));
+        logo.setHorizontalAlignment(JLabel.CENTER);
+        return logo;
     }
 
     // EFFECTS: returns a panel that provides UI components for adding a new crime record
@@ -508,6 +553,13 @@ public class CrimeAppGUI extends JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    // EFFECTS: prints all events in the EventLog to the console when program exits
+    public void printEventLog() {
+        for (Event next : EventLog.getInstance()) {
+            System.out.println(next.toString());
+        }
+    }
+    
     public static void main(String[] args) {
         new CrimeAppGUI();
     }

@@ -1,7 +1,16 @@
-{"records": [{
-    "date": "2020-02-02",
-    "description": "Jefferson murdered Jonathan",
-    "solved": true,
-    "location": "Vancouver",
-    "type": "Homicide"
-}]}
+{"records": [
+    {
+        "date": "2020-10-10",
+        "description": "Phone got stolen",
+        "solved": true,
+        "location": "Vancouver",
+        "type": "Theft"
+    },
+    {
+        "date": "2020-10-10",
+        "description": "A homeless was shot",
+        "solved": true,
+        "location": "Vancouver",
+        "type": "Homicide"
+    }
+]}

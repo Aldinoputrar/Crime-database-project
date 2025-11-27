@@ -23,6 +23,8 @@ public class CrimeDatabase implements Writable {
     // EFFECTS: add a crime record to the database
     public void addCrimeRecord(CrimeRecord record) {
         records.add(record);
+        EventLog.getInstance().logEvent(
+            new Event("Crime added: ID " + record.getId() + " (" + record.getType() + ")"));
     } 
 
     // EFFECTS: returns a list of all crime records
