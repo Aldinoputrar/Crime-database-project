@@ -30,6 +30,7 @@ information organized and easier to analyze.
 ## GUI User stories
 - As a user, I want to see a panel showing all crime records currently stored in the crime database.
 - As a user, I want to add a new crime record using a form in the GUI.
+- As a user, I want to mark a crime record as solved in the view panel of GUI.
 - As a user, I want to view a subset of crime records that meet a certain condition (based on a certain type)
 - As a user, I want to save the state of my crime database to file through the GUI.
 - As a user, I want to load my crime database from file through the GUI.
